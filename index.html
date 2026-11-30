@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Evening for You 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --purple: #241333;
+  --deep: #160d20;
+  --lavender: #cbb0ed;
+  --gold: #d6b56e;
+  --cream: #fff6ec;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+section {
+  padding: 75px 20px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at top, #54346c 0%, transparent 60%),
+    linear-gradient(145deg, #241333, #100a18);
+  padding: 30px 20px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(45px, 9vw, 75px);
+  color: var(--cream);
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: 43px;
+  color: var(--lavender);
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 29px;
+  color: var(--gold);
+}
+
+p {
+  line-height: 1.9;
+  color: #ded0e8;
+  font-size: 14px;
+}
+
+.envelope {
+  width: 190px;
+  height: 125px;
+  position: relative;
+  margin: 35px auto;
+  background: #704b85;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 10px 40px #0008;
+  transition: transform .3s;
+}
+
+.envelope:hover { transform: scale(1.05); }
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 95px solid transparent;
+  border-right: 95px solid transparent;
+  border-top: 75px solid #9875ad;
+  transform-origin: top;
+  transition: transform .6s;
+  z-index: 3;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.seal {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  background: var(--gold);
+  color: #41283d;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+button {
+  background: linear-gradient(135deg, #d8bb80, #b48c50);
+  border: none;
+  padding: 14px 27px;
+  border-radius: 30px;
+  color: #291a31;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 10px 5px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px #d6b56e44;
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.hidden { display: none !important; }
+
+#invitation {
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 35px auto;
+}
+
+.time {
+  background: #382346;
+  border: 1px solid #86669b;
+  border-radius: 13px;
+  padding: 18px 13px;
+  min-width: 75px;
+}
+
+.time strong {
+  display: block;
+  font-size: 28px;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.time span {
+  font-size: 10px;
+  color: var(--lavender);
+}
+
+.card {
+  background: linear-gradient(145deg, #34203f, #241631);
+  border: 1px solid #795b88;
+  border-radius: 20px;
+  padding: 25px;
+  max-width: 440px;
+  margin: 20px auto;
+  text-align: left;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.card .emoji {
+  font-size: 38px;
+}
+
+.card p { font-size: 13px; }
+
+.details {
+  display: none;
+  border-top: 1px solid #755b83;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.details.show { display: block; }
+
+.timeline {
+  max-width: 500px;
+  margin: 35px auto;
+  text-align: left;
+}
+
+.event {
+  border-left: 2px solid var(--gold);
+  padding: 0 0 30px 24px;
+  position: relative;
+}
+
+.event:before {
+  content: "✦";
+  position: absolute;
+  left: -10px;
+  color: var(--gold);
+  background: var(--deep);
+}
+
+.event h3 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.letter {
+  max-width: 580px;
+  margin: auto;
+  padding: 35px;
+  background: #f2e6f3;
+  border-radius: 15px;
+  color: #382345;
+  box-shadow: 0 10px 40px #0005;
+}
+
+.letter p { color: #513a58; }
+
+.letter h2 { color: #654477; }
+
+footer {
+  padding: 40px;
+  color: #bca7c9;
+  font-size: 12px;
+}
+
+.star {
+  position: fixed;
+  color: var(--gold);
+  pointer-events: none;
+  animation: float 5s linear infinite;
+  z-index: 10;
+}
+
+@keyframes float {
+  from { transform:translateY(100vh); opacity:0; }
+  20% {opacity:1;}
+  to {transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="eyebrow">✦ A SPECIAL INVITATION ✦</div>
+  <h1>An Evening<br><i>Just For You</i></h1>
+  <p>Someone very special has a birthday celebration waiting...</p>
+
+  <div class="envelope" id="envelope" onclick="openInvitation()">
+    <div class="seal">♥</div>
+  </div>
+
+  <p id="envelopeText">A little invitation, sealed with love.<br>Tap the envelope to open ♡</p>
+
+  <div id="invitation" class="hidden">
+    <h2>You're Invited!</h2>
+    <p>
+      To an evening filled with laughter, little adventures,
+      games, movies and memories.
+    </p>
+    <p style="color:#d6b56e">November 30, 2026 · 12:00 AM</p>
+    <button onclick="document.getElementById('countdown').scrollIntoView({behavior:'smooth'})">
+      Discover Your Evening ♡
+    </button>
+  </div>
+</section>
+
+<section id="countdown">
+  <div class="eyebrow">THE BIG DAY</div>
+  <h2>Let the Countdown Begin</h2>
+  <p>Until our special birthday evening together 💜</p>
+
+  <div class="countdown">
+    <div class="time"><strong id="days">00</strong><span>DAYS</span></div>
+    <div class="time"><strong id="hours">00</strong><span>HOURS</span></div>
+    <div class="time"><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div class="time"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+</section>
+
+<section id="itinerary">
+  <div class="eyebrow">YOUR EVENING AWAITS</div>
+  <h2>The Birthday Itinerary</h2>
+  <p>A little schedule, with a lot of love behind it.</p>
+
+  <div class="timeline">
+    <div class="event">
+      <h3>12:00 AM — The Celebration</h3>
+      <p>Your birthday begins! A special message and a little love from me.</p>
+    </div>
+    <div class="event">
+      <h3>Game Night 🎮</h3>
+      <p>Some friendly competition, challenges and plenty of laughter.</p>
+    </div>
+    <div class="event">
+      <h3>Movie Night 🍿</h3>
+      <p>Get comfortable, grab some snacks and let's watch something together.</p>
+    </div>
+    <div class="event">
+      <h3>One Last Surprise ✨</h3>
+      <p>Because the birthday boy deserves a little extra something.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A LITTLE MORE FUN</div>
+  <h2>What's on the Agenda?</h2>
+  <p>Tap each card to reveal what's planned.</p>
+
+  <div class="card">
+    <div class="emoji">🎮</div>
+    <h3>Game Night</h3>
+    <p>May the best player win...</p>
+    <button onclick="toggleDetails('game')">Reveal Activity</button>
+    <div class="details" id="game">
+      <p>Our little game night! We'll play together, have some laughs and see who wins.</p>
+      <p>Prize: Winner is the best. Loser owes the winner a compliment! ♡</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🍿</div>
+    <h3>Movie Night</h3>
+    <p>Popcorn, cozy vibes and you.</p>
+    <button onclick="toggleDetails('movie')">Reveal Activity</button>
+    <div class="details" id="movie">
+      <p>We'll pick a movie, get comfortable and enjoy some time together.</p>
+      <p>Rule: No falling asleep before the movie ends! ♡</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A LITTLE NOTE FOR YOU</div>
+  <div class="letter">
+    <h2>To My Birthday Boy ♡</h2>
+    <p>
+      Happy Birthday, my favourite person.
+    </p>
+    <p>
+      I wanted to put together something a little different
+      for your special day. A little evening planned just for you,
+      with the hope of making you smile and giving us some
+      lovely memories together.
+    </p>
+    <p>
+      I hope this next chapter brings you happiness, success
+      and everything your heart wishes for.
+    </p>
+    <p>With love, always ♡</p>
+  </div>
+</section>
+
+<footer>
+  Made with love, just for you. ♡<br>
+  A birthday evening to remember.
+</footer>
+
+<script>
+function openInvitation() {
+  document.getElementById('envelope').classList.add('open');
+  document.getElementById('invitation').classList.remove('hidden');
+  document.getElementById('envelopeText').innerText =
+    'Your invitation has been opened ♡';
+}
+
+function toggleDetails(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+
+function revealSurprise() {
+  document.getElementById('surprise').classList.remove('hidden');
+}
+
+const birthday = new Date(2026, 10, 30, 0, 0, 0).getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  let distance = birthday - now;
+
+  if (distance <= 0) {
+    document.querySelector('#countdown p').innerText =
+      "It's your special day! Happy Birthday! 💜";
+    distance = 0;
+  }
+
+  const d = Math.floor(distance / 86400000);
+  const h = Math.floor((distance % 86400000) / 3600000);
+  const m = Math.floor((distance % 3600000) / 60000);
+  const s = Math.floor((distance % 60000) / 1000);
+
+  document.getElementById('days').innerText = d;
+  document.getElementById('hours').innerText = h;
+  document.getElementById('minutes').innerText = m;
+  document.getElementById('seconds').innerText = s;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function createStar() {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.innerText = '✦';
+  star.style.left = Math.random() * 100 + 'vw';
+  star.style.fontSize = (10 + Math.random() * 15) + 'px';
+  star.style.animationDuration = (4 + Math.random() * 5) + 's';
+  document.body.appendChild(star);
+  setTimeout(() => star.remove(), 9000);
+}
+
+setInterval(createStar, 700);
+</script>
+
+</body>
+</html>
